@@ -111,3 +111,17 @@ Flow (`src/run.ts`):
 - `failed-services` — Comma-separated labels not deployed (empty on full success)
 - `image-tag` — Resolved image ref (digest-pinned when `resolve-to-digest` is true)
 - `deployment-ids` — Newline-separated `label=deployment-id` pairs
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
