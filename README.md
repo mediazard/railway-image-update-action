@@ -229,6 +229,21 @@ The old `DRY_RUN` environment variable is no longer read. If a truthy `DRY_RUN` 
 
 Services are always processed one at a time, in input order (after `first-service`, when set). A redeploy request is never resent after a failure that may have reached Railway: the action stops and asks you to check the dashboard instead. It is retried only when the failure shows Railway never received it (for example a rate limit or a refused connection).
 
+### Deploy-gate limits and Railway timeouts
+
+The gate on `first-service` has fixed limits: it fails after 360 seconds without a status change, or 600 seconds in total. You cannot change them.
+
+Railway has its own timeouts:
+
+- **Pre-deploy command:** no time limit by default. A per-service Pre-deploy Timeout (1 to 3600 seconds) can be set since 2026-08-28.
+- **Healthcheck:** 300 seconds by default. Change it with the `RAILWAY_HEALTHCHECK_TIMEOUT_SEC` service variable.
+
+If pre-deploy, build and healthcheck on `first-service` take longer than the gate limits, the gate fails (fail-closed). The other services are not deployed, even if Railway later finishes the first deploy. Keep pre-deploy plus healthcheck on `first-service` under the gate limits, for example by setting Railway's Pre-deploy Timeout.
+
+### Railway security updates
+
+Railway's automatic security updates (changelog, 2026-10-30) may redeploy affected services with an updated image. Railway does not say which images are in scope. If this applies to your services, the running image can differ from the `image-tag` output.
+
 ## Runner requirements
 
 - **Node 24**, provided by the runner (`using: node24`). GitHub-hosted runners are fine. Self-hosted runners need **actions/runner v2.328.0 or newer**; macOS 13.4 or earlier and ARM32 can't run node24 actions.

@@ -4,6 +4,20 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-10
+
+No change to the action's runtime behaviour or the bundled `dist/`. This release updates docs, build tooling and CI.
+
+### Changed
+
+- README documents the first-service deploy-gate limits (360 s without a status change, 600 s in total) against Railway's pre-deploy and healthcheck timeouts, and notes that Railway's automatic security updates may make the running image differ from the `image-tag` output.
+- Release workflow uses `softprops/action-gh-release` v3.0.5 (was v3.0.2) and `actions/setup-node` v7.2.0 (was v7.1.0, also in CI) (#35, #41).
+- Development dependencies updated (eslint 10.16, typescript-eslint 8.74, prettier 3.10, msw 3.0, @types/node 24.19). Runtime dependencies are unchanged (#37, #39, #42).
+
+### Security
+
+- `npm audit fix` updated dev-only transitive dependencies (cross-spawn, minimatch via eslint). They are not shipped in the bundle. `npm audit` reports 0 vulnerabilities.
+
 ## [2.0.0] — 2026-11-10
 
 Upgrading from v1: the action now runs on `node24` (self-hosted runners need actions/runner v2.328.0+), the `DRY_RUN` environment variable fails the step (use the `dry-run` input), duplicate service labels or IDs are rejected, and the Railway API host is `backboard.railway.com`. Pin `@v2` or a v2 SHA to opt in.
