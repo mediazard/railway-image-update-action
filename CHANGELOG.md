@@ -11,8 +11,8 @@ No change to the action's runtime behaviour or the bundled `dist/`. This release
 ### Changed
 
 - README documents the first-service deploy-gate limits (360 s without a status change, 600 s in total) against Railway's pre-deploy and healthcheck timeouts, and notes that Railway's automatic security updates may make the running image differ from the `image-tag` output.
-- Release workflow uses `softprops/action-gh-release` v3.0.5 (was v3.0.2) and `actions/setup-node` v7.2.0 (was v7.1.0, also in CI).
-- Development dependencies updated (eslint 10.16, typescript-eslint 8.74, prettier 3.10, msw 3.0, @types/node 24.19). Runtime dependencies are unchanged.
+- Release workflow uses `softprops/action-gh-release` v3.0.5 (was v3.0.2) and `actions/setup-node` v7.2.0 (was v7.1.0, also in CI) (#35, #41).
+- Development dependencies updated (eslint 10.16, typescript-eslint 8.74, prettier 3.10, msw 3.0, @types/node 24.19). Runtime dependencies are unchanged (#37, #39, #42).
 
 ### Security
 
