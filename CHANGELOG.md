@@ -4,6 +4,10 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### Changed
+
+- README rewritten for first-time Railway users: a "Do you need this?" section, a flow diagram, a step-by-step Quick start (token, IDs, GitHub secrets, private GHCR, a full build-and-deploy workflow) and grouped Troubleshooting. All reference content is kept.
+
 ## [2.0.1] — 2026-12-10
 
 No change to the action's runtime behaviour or the bundled `dist/`. This release updates docs, build tooling and CI.
